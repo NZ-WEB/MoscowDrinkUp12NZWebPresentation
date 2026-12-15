@@ -1,90 +1,81 @@
 ---
-# try also 'default' to start simple
 theme: apple-basic
-layout: intro
-# random image from a curated Unsplash collection by Anthony
-# like them? see https://unsplash.com/collections/94734566/slidev
-background: https://cover.sli.dev
-# some information about your slides (markdown enabled)
 title: Куда я ухожу из фронтенда
-class: text-center
 transition: slide-left
 comark: true
+layout: drinkup
+variant: cover
 ---
 
-# Куда я ухожу из фронтенда
+<DrinkupCover />
 
 ---
-layout: image-right
+layout: drinkup
+variant: split
 image: /about.jpg
-class: px-10
 ---
+
+<div class="du-list">
 
 # Кто этот парень?
 
-<v-clicks>
-
-- Колупатель цыферок
-- Работяга
-- Лидер Фронтенд гильдии
-
-</v-clicks>
+<ul>
+<li><span v-click>Колупатель цыферок</span></li>
+<li><span v-click>Работяга</span></li>
+<li><span v-click>Лидер Фронтенд гильдии</span></li>
+</ul>
+</div>
 
 ---
-layout: image
+layout: drinkup
+variant: cinema
 image: /award.jpg
 ---
 
 ---
-layout: default
-class: px-10
+layout: drinkup
+variant: guild
 ---
 
-# Гильдия?
+<div class="du-list">
+<h1>Гильдия<em>?</em></h1>
 
-<div class="w-1/2 mt-8">
-
-- Сообщество фронтендеров
-- Делимся фейлами и находками
-- Спорим, нужен ли тут React
-- Иногда встречаемся без ссылки на созвон
+- Двигаем фронтенд в Магните
+- Рейдим боссов-бэкендеров
+- Не даём заменить фронтендеров ИИшкой
 
 </div>
 
-<div class="absolute inset-y-0 right-0 w-1/2">
+<div class="du-media">
   <img src="/guild.jpg" alt="Команда фронтенд-гильдии" class="absolute inset-0 w-full h-full object-cover object-bottom" />
   <img v-click="1" src="/guild-pub-wide.jpg" alt="Пенная гильдия" class="absolute inset-0 w-full h-full object-cover" />
-  <div v-click="2" class="absolute inset-0 flex flex-col items-center justify-center bg-white text-center">
-    <img src="/qr-guild.png" alt="QR-код доклада о запуске гильдии" class="w-80 h-80" />
-    <div class="mt-4 text-2xl font-semibold leading-tight text-[#1c2428]">Как мы запускали гильдию<br />в Магнит Тех</div>
+  <div v-click="2" class="absolute inset-0 flex flex-col items-center justify-center bg-black text-center">
+    <img src="/qr-guild.png" alt="QR-код доклада о запуске гильдии" class="w-72 h-72 bg-white rounded-xl p-2" />
+    <div class="mt-4 text-2xl font-normal leading-tight text-white">Как мы запускали гильдию<br />в Магнит Тех</div>
   </div>
 </div>
 
 ---
-layout: default
-class: terminology-slide
+layout: drinkup
+variant: terms
 ---
 
 <h1 style="color: #fff; font-size: 3.2rem;">Ай-яй-терминология</h1>
 
 <div style="display: flex; align-items: center; gap: 2rem; margin-top: 2rem;">
-  <div style="font-size: 1.9rem; font-weight: 600; line-height: 1.55; color: #9ca3af;">
+  <div style="font-size: 1.9rem; line-height: 1.55; color: #9ca3af;">
     <div v-click="1" style="position: relative; width: fit-content;">AI<span v-click="5" style="position: absolute; left: 0; right: 0; top: 50%; height: 4px; background: #e63946;"></span></div>
     <div v-click="2" style="position: relative; width: fit-content;">ИИ<span v-click="5" style="position: absolute; left: 0; right: 0; top: 50%; height: 4px; background: #e63946;"></span></div>
     <div v-click="3" style="position: relative; width: fit-content;">Агент<span v-click="5" style="position: absolute; left: 0; right: 0; top: 50%; height: 4px; background: #e63946;"></span></div>
     <div v-click="4" style="position: relative; width: fit-content;">Нейросеть<span v-click="5" style="position: absolute; left: 0; right: 0; top: 50%; height: 4px; background: #e63946;"></span></div>
   </div>
   <div v-click="5" style="font-size: 4rem; color: #9ca3af;">→</div>
-  <div v-click="5" style="font-size: 2.8rem; font-weight: 800; line-height: 1.15; color: #fff;">Электронный<br />болван</div>
+  <div v-click="5" style="font-size: 2.8rem; font-weight: 800; line-height: 1.15; color: var(--accent);">Электронный<br />болван</div>
 </div>
 
-<style>
-.terminology-slide { background: #1c2428; height: 100%; }
-</style>
-
 ---
-layout: center
-class: text-center
+layout: drinkup
+variant: prompt
 ---
 
 # Как выглядит электронный болван
@@ -92,12 +83,13 @@ class: text-center
 <PromptTyping text="Сгенерируй изображение болвана" mt-6 />
 
 ---
-layout: default
+layout: drinkup
+variant: compare
 ---
 
 <div class="absolute inset-0">
   <div class="absolute left-14 top-12 max-w-[34%]">
-    <h1 style="margin: 0; color: #5d8392;">Кого-то напоминает?</h1>
+    <h1 style="margin: 0; color: var(--accent);">Кого-то напоминает?</h1>
   </div>
   <div class="absolute inset-y-0 right-0 w-1/2">
     <img src="/electronic-dummy.jpg" class="h-full w-full object-cover" alt="" />
@@ -108,30 +100,32 @@ layout: default
 </div>
 
 ---
-layout: default
+layout: drinkup
+variant: chart
 ---
 
 # Что говорит статистика
 
 <div style="font-size: 1rem; margin: 0.2rem 0 1rem;">Открытые вакансии IT-компаний в мире · 29.10.2025 → 28.10.2026</div>
 
-<div style="display: grid; grid-template-columns: 13.5rem 1fr 4.2rem; column-gap: 0.6rem; align-items: center; font-size: 0.9rem; font-weight: 600;">
-  <div></div><div style="position: relative; height: 1.2rem; font-size: 0.65rem; font-weight: 400; color: #68747a;"><span style="position:absolute; left: 1.19%;">−50%</span><span style="position:absolute; left: 13.095%; transform:translateX(-50%);">0</span><span style="position:absolute; left: 36.905%; transform:translateX(-50%);">+100%</span><span style="position:absolute; left: 60.714%; transform:translateX(-50%);">+200%</span><span style="position:absolute; left: 84.524%; transform:translateX(-50%);">+300%</span><span style="position:absolute; right: 0;">+365%</span></div><div></div>
-  <div style="line-height: 1.2; padding: 0.28rem 0;">Forward deployed engineer</div><div style="height: 1.25rem; position: relative; background: linear-gradient(to right, transparent 13.095%, #aeb9bd 13.095%, #aeb9bd 13.295%, transparent 13.295%);"><div style="position: absolute; top: 0.2rem; left: 13.095%; width: 85.952%; min-width: 2px; height: 0.85rem; background: #5d8392; border-radius: 2px;"></div></div><div>+361%</div>
-  <div style="line-height: 1.2; padding: 0.28rem 0;">Инженер по ИБ</div><div style="height: 1.25rem; position: relative; background: linear-gradient(to right, transparent 13.095%, #aeb9bd 13.095%, #aeb9bd 13.295%, transparent 13.295%);"><div style="position: absolute; top: 0.2rem; left: 13.095%; width: 8.095%; min-width: 2px; height: 0.85rem; background: #5d8392; border-radius: 2px;"></div></div><div>+34%</div>
-  <div style="line-height: 1.2; padding: 0.28rem 0;">Platform engineer</div><div style="height: 1.25rem; position: relative; background: linear-gradient(to right, transparent 13.095%, #aeb9bd 13.095%, #aeb9bd 13.295%, transparent 13.295%);"><div style="position: absolute; top: 0.2rem; left: 13.095%; width: 7.143%; min-width: 2px; height: 0.85rem; background: #5d8392; border-radius: 2px;"></div></div><div>+30%</div>
-  <div style="line-height: 1.2; padding: 0.28rem 0;">Embedded engineer</div><div style="height: 1.25rem; position: relative; background: linear-gradient(to right, transparent 13.095%, #aeb9bd 13.095%, #aeb9bd 13.295%, transparent 13.295%);"><div style="position: absolute; top: 0.2rem; left: 13.095%; width: 5.952%; min-width: 2px; height: 0.85rem; background: #5d8392; border-radius: 2px;"></div></div><div>+25%</div>
-  <div style="line-height: 1.2; padding: 0.28rem 0;">Backend engineer</div><div style="height: 1.25rem; position: relative; background: linear-gradient(to right, transparent 13.095%, #aeb9bd 13.095%, #aeb9bd 13.295%, transparent 13.295%);"><div style="position: absolute; top: 0.2rem; left: 13.095%; width: 1.000%; min-width: 2px; height: 0.85rem; background: #5d8392; border-radius: 2px;"></div></div><div>+4,2%</div>
-  <div style="line-height: 1.2; padding: 0.28rem 0;">Mobile engineer</div><div style="height: 1.25rem; position: relative; background: linear-gradient(to right, transparent 13.095%, #aeb9bd 13.095%, #aeb9bd 13.295%, transparent 13.295%);"><div style="position: absolute; top: 0.2rem; left: 3.810%; width: 9.286%; min-width: 2px; height: 0.85rem; background: #e05252; border-radius: 2px;"></div></div><div>−39%</div>
-  <div style="line-height: 1.2; padding: 0.28rem 0;">iOS engineer</div><div style="height: 1.25rem; position: relative; background: linear-gradient(to right, transparent 13.095%, #aeb9bd 13.095%, #aeb9bd 13.295%, transparent 13.295%);"><div style="position: absolute; top: 0.2rem; left: 2.143%; width: 10.952%; min-width: 2px; height: 0.85rem; background: #e05252; border-radius: 2px;"></div></div><div>−46%</div>
-  <div style="line-height: 1.2; padding: 0.28rem 0;">Android engineer</div><div style="height: 1.25rem; position: relative; background: linear-gradient(to right, transparent 13.095%, #aeb9bd 13.095%, #aeb9bd 13.295%, transparent 13.295%);"><div style="position: absolute; top: 0.2rem; left: 1.905%; width: 11.190%; min-width: 2px; height: 0.85rem; background: #e05252; border-radius: 2px;"></div></div><div>−47%</div>
-  <div style="line-height: 1.2; padding: 0.28rem 0; color: #e05252; font-weight: 800;">Frontend engineer</div><div style="height: 1.25rem; position: relative; background: linear-gradient(to right, transparent 13.095%, #aeb9bd 13.095%, #aeb9bd 13.295%, transparent 13.295%);"><div style="position: absolute; top: 0.2rem; left: 0.952%; width: 12.143%; min-width: 2px; height: 0.85rem; background: #e05252; border-radius: 2px;"></div></div><div style="color: #e05252; font-weight: 800;">−51%</div>
+<div style="display: grid; grid-template-columns: 13.5rem 1fr 4.2rem; column-gap: 0.6rem; align-items: center; font-size: 0.9rem;">
+  <div></div><div style="position: relative; height: 1.2rem; font-size: 0.84rem; font-weight: 400; color: var(--muted);"><span style="position:absolute; left: 1.19%;">−50%</span><span style="position:absolute; left: 13.095%; transform:translateX(-50%);">0</span><span style="position:absolute; left: 36.905%; transform:translateX(-50%);">+100%</span><span style="position:absolute; left: 60.714%; transform:translateX(-50%);">+200%</span><span style="position:absolute; left: 84.524%; transform:translateX(-50%);">+300%</span><span style="position:absolute; right: 0;">+365%</span></div><div></div>
+  <div style="line-height: 1.2; padding: 0.36rem 0;">Forward deployed engineer</div><div style="height: 1.25rem; position: relative; background: linear-gradient(to right, transparent 13.095%, #aeb9bd 13.095%, #aeb9bd 13.295%, transparent 13.295%);"><div style="position: absolute; top: 0.2rem; left: 13.095%; width: 85.952%; min-width: 2px; height: 0.85rem; background: var(--accent); border-radius: 2px;"></div></div><div>+361%</div>
+  <div style="line-height: 1.2; padding: 0.36rem 0;">Инженер по ИБ</div><div style="height: 1.25rem; position: relative; background: linear-gradient(to right, transparent 13.095%, #aeb9bd 13.095%, #aeb9bd 13.295%, transparent 13.295%);"><div style="position: absolute; top: 0.2rem; left: 13.095%; width: 8.095%; min-width: 2px; height: 0.85rem; background: var(--accent); border-radius: 2px;"></div></div><div>+34%</div>
+  <div style="line-height: 1.2; padding: 0.36rem 0;">Platform engineer</div><div style="height: 1.25rem; position: relative; background: linear-gradient(to right, transparent 13.095%, #aeb9bd 13.095%, #aeb9bd 13.295%, transparent 13.295%);"><div style="position: absolute; top: 0.2rem; left: 13.095%; width: 7.143%; min-width: 2px; height: 0.85rem; background: var(--accent); border-radius: 2px;"></div></div><div>+30%</div>
+  <div style="line-height: 1.2; padding: 0.36rem 0;">Embedded engineer</div><div style="height: 1.25rem; position: relative; background: linear-gradient(to right, transparent 13.095%, #aeb9bd 13.095%, #aeb9bd 13.295%, transparent 13.295%);"><div style="position: absolute; top: 0.2rem; left: 13.095%; width: 5.952%; min-width: 2px; height: 0.85rem; background: var(--accent); border-radius: 2px;"></div></div><div>+25%</div>
+  <div style="line-height: 1.2; padding: 0.36rem 0;">Backend engineer</div><div style="height: 1.25rem; position: relative; background: linear-gradient(to right, transparent 13.095%, #aeb9bd 13.095%, #aeb9bd 13.295%, transparent 13.295%);"><div style="position: absolute; top: 0.2rem; left: 13.095%; width: 1.000%; min-width: 2px; height: 0.85rem; background: var(--accent); border-radius: 2px;"></div></div><div>+4,2%</div>
+  <div style="line-height: 1.2; padding: 0.36rem 0;">Mobile engineer</div><div style="height: 1.25rem; position: relative; background: linear-gradient(to right, transparent 13.095%, #aeb9bd 13.095%, #aeb9bd 13.295%, transparent 13.295%);"><div style="position: absolute; top: 0.2rem; left: 3.810%; width: 9.286%; min-width: 2px; height: 0.85rem; background: #ff6056; border-radius: 2px;"></div></div><div>−39%</div>
+  <div style="line-height: 1.2; padding: 0.36rem 0;">iOS engineer</div><div style="height: 1.25rem; position: relative; background: linear-gradient(to right, transparent 13.095%, #aeb9bd 13.095%, #aeb9bd 13.295%, transparent 13.295%);"><div style="position: absolute; top: 0.2rem; left: 2.143%; width: 10.952%; min-width: 2px; height: 0.85rem; background: #ff6056; border-radius: 2px;"></div></div><div>−46%</div>
+  <div style="line-height: 1.2; padding: 0.36rem 0;">Android engineer</div><div style="height: 1.25rem; position: relative; background: linear-gradient(to right, transparent 13.095%, #aeb9bd 13.095%, #aeb9bd 13.295%, transparent 13.295%);"><div style="position: absolute; top: 0.2rem; left: 1.905%; width: 11.190%; min-width: 2px; height: 0.85rem; background: #ff6056; border-radius: 2px;"></div></div><div>−47%</div>
+  <div style="line-height: 1.2; padding: 0.36rem 0; color: #ff6056; font-weight: 500;">Frontend engineer</div><div style="height: 1.25rem; position: relative; background: linear-gradient(to right, transparent 13.095%, #aeb9bd 13.095%, #aeb9bd 13.295%, transparent 13.295%);"><div style="position: absolute; top: 0.2rem; left: 0.952%; width: 12.143%; min-width: 2px; height: 0.85rem; background: #ff6056; border-radius: 2px;"></div></div><div style="color: #ff6056; font-weight: 500;">−51%</div>
 </div>
 
 <div style="position: absolute; bottom: 1.1rem; left: 3.5rem; font-size: 0.68rem; opacity: 0.65;">Источник: <a href="https://www.lennysnewsletter.com/p/state-of-the-tech-job-market-late">Lenny’s Newsletter / TrueUp</a></div>
 
 ---
-layout: image
+layout: drinkup
+variant: cinema
 image: /death-frontend.jpg
 ---
 
@@ -139,7 +133,7 @@ image: /death-frontend.jpg
   class="qmask absolute inset-y-0 right-0 w-1/2 flex items-center justify-center"
   style="background: #0b0b0c;"
 >
-  <span style="font-family: Georgia, 'Times New Roman', serif; font-size: 9rem; line-height: 1; color: #fff;">?</span>
+  <span style="font-family: inherit; font-size: 9rem; line-height: 1; color: var(--accent);">?</span>
 </div>
 
 <img
@@ -150,31 +144,34 @@ image: /death-frontend.jpg
 />
 
 ---
-layout: image
+layout: drinkup
+variant: cinema
 image: /guild-portrait.png
 ---
 
 <div class="absolute inset-x-0 bottom-0 flex justify-end" style="padding: 4rem 4rem 1.6rem; background: linear-gradient(to top, rgba(0,0,0,.9), transparent);">
   <div style="color: #fff; font-size: 3.8rem; font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; text-align: center; text-shadow: 0 2px 18px #000;">
     Куда уходить<br />
-    <span style="color: #8fb3bf;">из фронтенда?</span>
+    <span style="color: var(--accent);">из фронтенда?</span>
   </div>
 </div>
 
 ---
-layout: image
+layout: drinkup
+variant: cinema
 image: /it-temka-doors.jpg
 ---
 
 ---
-layout: default
+layout: drinkup
+variant: feature
 ---
 
 # Теперь ты Founder
 
 <div style="display: flex; align-items: center; gap: 3rem; margin-top: 2rem;">
 
-  <ul style="font-size: 1.3rem; font-weight: 600; line-height: 1.6; max-width: 38%; margin: 0;">
+  <ul style="font-size: 1.55rem; line-height: 1.6; max-width: 38%; margin: 0;">
     <li>Гениальная идея</li>
     <li>Теперь ты босс</li>
     <li>Увольняешься из найма</li>
@@ -187,19 +184,20 @@ layout: default
 </div>
 
 ---
-layout: default
+layout: drinkup
+variant: audit
 ---
 
 # Статистика не врёт
 
-<div style="font-size: 1.12rem; line-height: 1.4; margin-top: 0.8rem;">
+<div style="font-size: 1.16rem; line-height: 1.4; margin-top: 0.8rem;">
   AI-консультант из ABI Analytics проанализировал более 1000 приложений, созданных с помощью ИИ.
 </div>
 
 <div style="display: grid; grid-template-columns: 56% 44%; align-items: center; margin-top: 1rem;">
   <div>
-    <div style="font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem;">Что с ними через полгода?</div>
-    <ul style="font-size: 1.3rem; line-height: 1.75; margin: 0;">
+    <div style="font-size: 1.85rem; font-weight: 600; margin-bottom: 1rem;">Что с ними через полгода?</div>
+    <ul style="font-size: 1.55rem; line-height: 1.75; margin: 0;">
       <li>Закрылись.</li>
       <li>Заброшены разработчиками.</li>
       <li>Были взломаны.</li>
@@ -208,12 +206,12 @@ layout: default
   </div>
   <div role="img" aria-label="97% приложений попали хотя бы в одну из четырёх категорий" style="position: relative; width: 18rem; height: 18rem; justify-self: center; display: grid; place-items: center; text-align: center;">
     <svg class="absolute inset-0 w-full h-full" viewBox="0 0 200 200" aria-hidden="true">
-      <circle cx="100" cy="100" r="90" fill="none" stroke="#8fb3bf" stroke-width="18" />
-      <circle cx="100" cy="100" r="90" fill="none" stroke="#e05252" stroke-width="18" pathLength="100" stroke-dasharray="97 3" transform="rotate(-90 100 100)" />
+      <circle cx="100" cy="100" r="90" fill="none" stroke="#393939" stroke-width="18" />
+      <circle cx="100" cy="100" r="90" fill="none" stroke="var(--accent)" stroke-width="18" pathLength="100" stroke-dasharray="97 3" transform="rotate(-90 100 100)" />
     </svg>
     <div>
-      <div style="font-size: 4.2rem; line-height: 1; font-weight: 800; letter-spacing: -0.05em; color: #e05252;">97%</div>
-      <div style="font-size: 1rem; line-height: 1.3; font-weight: 600; margin-top: 0.45rem;">хотя бы один<br />пункт из списка</div>
+      <div style="font-size: 4.2rem; line-height: 1; font-weight: 800; letter-spacing: -0.05em; color: var(--accent);">97%</div>
+      <div style="font-size: 1rem; line-height: 1.3; margin-top: 0.45rem;">хотя бы один<br />пункт из списка</div>
     </div>
   </div>
 </div>
@@ -223,7 +221,8 @@ layout: default
 </div>
 
 ---
-layout: default
+layout: drinkup
+variant: feature
 ---
 
 # Фиксируем прибыль
@@ -231,12 +230,12 @@ layout: default
 <div style="display: flex; align-items: center; gap: 4rem; margin-top: 2rem;">
 
   <div style="max-width: 44%;">
-    <div style="font-size: 0.9rem; color: #7f9298; text-transform: uppercase; letter-spacing: 0.16em; font-weight: 700; margin-bottom: 0.9rem;">Подписки на Claude Code</div>
-    <ul style="font-size: 1.6rem; font-weight: 700; line-height: 1.7; margin: 0;">
-      <li><span style="color: #e05252;">−$200</span> — сентябрь</li>
-      <li><span style="color: #e05252;">−$200</span> — октябрь</li>
-      <li><span style="color: #e05252;">−$100</span> — ноябрь</li>
-      <li><span style="color: #e05252;">−$20</span> — декабрь</li>
+    <div style="font-size: 0.9rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.16em; font-weight: 700; margin-bottom: 0.9rem;">Подписки на Claude Code</div>
+    <ul style="font-size: 1.6rem; line-height: 1.7; margin: 0;">
+      <li><span style="color: #ff6056;">−$200</span> — сентябрь</li>
+      <li><span style="color: #ff6056;">−$200</span> — октябрь</li>
+      <li><span style="color: #ff6056;">−$100</span> — ноябрь</li>
+      <li><span style="color: #ff6056;">−$20</span> — декабрь</li>
     </ul>
   </div>
 
@@ -247,12 +246,14 @@ layout: default
 </div>
 
 ---
-layout: image
+layout: drinkup
+variant: cinema
 image: /it-temka-burnt.jpg
 ---
 
 ---
-layout: default
+layout: drinkup
+variant: feature
 ---
 
 # Кто такой FDE
@@ -260,7 +261,7 @@ layout: default
 <div style="display: flex; align-items: center; gap: 3rem; margin-top: 2rem;">
 
   <div style="max-width: 44%;">
-    <div style="font-size: 1.5rem; font-weight: 500; line-height: 1.5;">
+    <div style="font-size: 1.5rem; line-height: 1.5;">
       FDE — это разработчик, который работает напрямую на стороне заказчика, оптимизируя и автоматизируя процессы при помощи современных технологий.
     </div>
   </div>
@@ -272,21 +273,22 @@ layout: default
 </div>
 
 ---
-layout: default
+layout: drinkup
+variant: table
 ---
 
 # Кого-то FDE мне напоминает
 
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; margin-top: 2.5rem; font-size: 1.35rem;">
 
-  <div style="font-size: 2rem; font-weight: 800; color: #5d8392; padding-bottom: 0.7rem; border-bottom: 2px solid rgba(93,131,146,.4);">FDE</div>
-  <div style="font-size: 2rem; font-weight: 800; color: #5d8392; padding-bottom: 0.7rem; border-bottom: 2px solid rgba(93,131,146,.4);">Webmaster</div>
+  <div style="font-size: 2rem; font-weight: 800; color: var(--accent); padding-bottom: 0.7rem; border-bottom: 2px solid rgba(250,247,240,.4);">FDE</div>
+  <div style="font-size: 2rem; font-weight: 800; color: var(--accent); padding-bottom: 0.7rem; border-bottom: 2px solid rgba(250,247,240,.4);">Webmaster</div>
 
-  <div v-click="1" style="padding: 1rem 0; border-bottom: 1px solid rgba(93,131,146,.2);">Разрабатывает всю систему целиком</div>
-  <div v-click="2" style="padding: 1rem 0; border-bottom: 1px solid rgba(93,131,146,.2);">Разрабатывает всю систему целиком</div>
+  <div v-click="1" style="padding: 1rem 0; border-bottom: 1px solid rgba(250,247,240,.2);">Разрабатывает всю систему целиком</div>
+  <div v-click="2" style="padding: 1rem 0; border-bottom: 1px solid rgba(250,247,240,.2);">Разрабатывает всю систему целиком</div>
 
-  <div v-click="3" style="padding: 1rem 0; border-bottom: 1px solid rgba(93,131,146,.2);">Никто не знает, что такое FDE</div>
-  <div v-click="4" style="padding: 1rem 0; border-bottom: 1px solid rgba(93,131,146,.2);">В названии есть слово «мастер»</div>
+  <div v-click="3" style="padding: 1rem 0; border-bottom: 1px solid rgba(250,247,240,.2);">Никто не знает, что такое FDE</div>
+  <div v-click="4" style="padding: 1rem 0; border-bottom: 1px solid rgba(250,247,240,.2);">В названии есть слово «мастер»</div>
 
   <div v-click="5" style="padding: 1rem 0;">Никто не воспринимает всерьёз</div>
   <div v-click="6" style="padding: 1rem 0;">В названии есть слово «мастер»</div>
@@ -294,11 +296,12 @@ layout: default
 </div>
 
 ---
-layout: default
+layout: drinkup
+variant: pit
 ---
 
 <div class="absolute inset-0 flex items-center justify-center gap-12">
-  <h1 style="font-size: 4rem; font-weight: 800; line-height: 1.1; margin: 0;">FDE<br /><span style="color: #5d8392;">реальность</span></h1>
+  <h1 style="font-size: 4rem; font-weight: 800; line-height: 1.1; margin: 0;">FDE<br /><span style="color: var(--accent);">реальность</span></h1>
   <div class="fde-pit">
     <img src="/fde-pit.png" alt="Вася работает в яме, а команда наблюдает сверху" />
     <span style="left: 14%; bottom: 93%;">Фронтендер</span>
@@ -311,13 +314,14 @@ layout: default
 </div>
 
 <style>
-.fde-pit { position: relative; width: 30rem; margin-top: 2.6rem; }
-.fde-pit img { width: 100%; display: block; }
+.fde-pit { position: relative; width: 28rem; margin-top: 2.6rem; }
+.fde-pit img { width: 100%; display: block; border-radius: var(--radius); }
 .fde-pit span { position: absolute; transform: translateX(-50%); background: white; color: #111; font: 700 1.1rem/1.2 Arial, sans-serif; padding: 0.15rem 0.35rem; border-radius: 0.2rem; box-shadow: 0 2px 5px #0004; }
 </style>
 
 ---
-layout: image
+layout: drinkup
+variant: cinema
 image: /it-temka-webmaster-wolves.jpg
 ---
 
@@ -328,27 +332,29 @@ image: /it-temka-webmaster-wolves.jpg
 </div>
 
 ---
-layout: image-right
+layout: drinkup
+variant: split
 image: /backend-meme.png
 ---
 
 <div style="display: flex; height: 100%; flex-direction: column; justify-content: center;">
-  <div style="font-size: 4rem; font-weight: 800; line-height: 1.1;">Из фронтенда<br><span style="color: #5d8392;">в бэкенд</span></div>
+  <div style="font-size: 3.7rem; font-weight: 800; line-height: 1.1;">Из фронтенда<br><span style="color: var(--accent);">в бэкенд</span></div>
 </div>
 
 ---
-layout: default
+layout: drinkup
+variant: stack
 ---
 
 # Выбираем стек
 
 <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; margin-top: 2rem;">
-  <div style="position: relative; display: flex; align-items: center; justify-content: center; height: 8rem; border: 1px solid #b4c6cc; border-radius: 1rem; gap: 0.8rem; font-size: 1.7rem; font-weight: 700;"><img src="/stack-logos/go.svg" alt="" style="width: 3.2rem; height: 3.2rem; object-fit: contain;" /><span>Go</span></div>
-  <div style="position: relative; display: flex; align-items: center; justify-content: center; height: 8rem; border: 1px solid #b4c6cc; border-radius: 1rem; gap: 0.8rem; font-size: 1.7rem; font-weight: 700;"><img src="/stack-logos/nodejs.svg" alt="" style="width: 3.2rem; height: 3.2rem; object-fit: contain;" /><span>Node.js</span><span v-click="3" style="position: absolute; left: 10%; right: 10%; top: 50%; height: 6px; background: #e05252; transform: rotate(-8deg);"></span></div>
-  <div style="position: relative; display: flex; align-items: center; justify-content: center; height: 8rem; border: 1px solid #b4c6cc; border-radius: 1rem; gap: 0.8rem; font-size: 1.7rem; font-weight: 700;"><img src="/stack-logos/java.svg" alt="" style="width: 3.2rem; height: 3.2rem; object-fit: contain;" /><span>Java</span><span v-click="1" style="position: absolute; left: 10%; right: 10%; top: 50%; height: 6px; background: #e05252; transform: rotate(-8deg);"></span></div>
-  <div style="position: relative; display: flex; align-items: center; justify-content: center; height: 8rem; border: 1px solid #b4c6cc; border-radius: 1rem; gap: 0.8rem; font-size: 1.7rem; font-weight: 700;"><img src="/stack-logos/rust.svg" alt="" style="width: 3.2rem; height: 3.2rem; object-fit: contain;" /><span>Rust</span><span v-click="4" style="position: absolute; left: 10%; right: 10%; top: 50%; height: 6px; background: #e05252; transform: rotate(-8deg);"></span></div>
-  <div style="position: relative; display: flex; align-items: center; justify-content: center; height: 8rem; border: 1px solid #b4c6cc; border-radius: 1rem; gap: 0.8rem; font-size: 1.7rem; font-weight: 700;"><img src="/stack-logos/csharp.svg" alt="" style="width: 3.2rem; height: 3.2rem; object-fit: contain;" /><span>C#</span><span v-click="1" style="position: absolute; left: 10%; right: 10%; top: 50%; height: 6px; background: #e05252; transform: rotate(-8deg);"></span></div>
-  <div style="position: relative; display: flex; align-items: center; justify-content: center; height: 8rem; border: 1px solid #b4c6cc; border-radius: 1rem; gap: 0.8rem; font-size: 1.7rem; font-weight: 700;"><img src="/stack-logos/php.svg" alt="" style="width: 3.2rem; height: 3.2rem; object-fit: contain;" /><span>PHP</span><span v-click="2" style="position: absolute; left: 10%; right: 10%; top: 50%; height: 6px; background: #e05252; transform: rotate(-8deg);"></span></div>
+  <div style="position: relative; display: flex; align-items: center; justify-content: center; height: 8rem; border: 1px solid #b4c6cc; border-radius: 1rem; gap: 0.8rem; font-size: 1.7rem;"><img src="/stack-logos/go.svg" alt="" style="width: 3.2rem; height: 3.2rem; object-fit: contain;" /><span>Go</span></div>
+  <div style="position: relative; display: flex; align-items: center; justify-content: center; height: 8rem; border: 1px solid #b4c6cc; border-radius: 1rem; gap: 0.8rem; font-size: 1.7rem;"><img src="/stack-logos/nodejs.svg" alt="" style="width: 3.2rem; height: 3.2rem; object-fit: contain;" /><span>Node.js</span><span v-click="3" style="position: absolute; left: 10%; right: 10%; top: 50%; height: 6px; background: #ff6056; transform: rotate(-8deg);"></span></div>
+  <div style="position: relative; display: flex; align-items: center; justify-content: center; height: 8rem; border: 1px solid #b4c6cc; border-radius: 1rem; gap: 0.8rem; font-size: 1.7rem;"><img src="/stack-logos/java.svg" alt="" style="width: 3.2rem; height: 3.2rem; object-fit: contain;" /><span>Java</span><span v-click="1" style="position: absolute; left: 10%; right: 10%; top: 50%; height: 6px; background: #ff6056; transform: rotate(-8deg);"></span></div>
+  <div style="position: relative; display: flex; align-items: center; justify-content: center; height: 8rem; border: 1px solid #b4c6cc; border-radius: 1rem; gap: 0.8rem; font-size: 1.7rem;"><img src="/stack-logos/rust.svg" alt="" style="width: 3.2rem; height: 3.2rem; object-fit: contain;" /><span>Rust</span><span v-click="4" style="position: absolute; left: 10%; right: 10%; top: 50%; height: 6px; background: #ff6056; transform: rotate(-8deg);"></span></div>
+  <div style="position: relative; display: flex; align-items: center; justify-content: center; height: 8rem; border: 1px solid #b4c6cc; border-radius: 1rem; gap: 0.8rem; font-size: 1.7rem;"><img src="/stack-logos/csharp.svg" alt="" style="width: 3.2rem; height: 3.2rem; object-fit: contain;" /><span>C#</span><span v-click="1" style="position: absolute; left: 10%; right: 10%; top: 50%; height: 6px; background: #ff6056; transform: rotate(-8deg);"></span></div>
+  <div style="position: relative; display: flex; align-items: center; justify-content: center; height: 8rem; border: 1px solid #b4c6cc; border-radius: 1rem; gap: 0.8rem; font-size: 1.7rem;"><img src="/stack-logos/php.svg" alt="" style="width: 3.2rem; height: 3.2rem; object-fit: contain;" /><span>PHP</span><span v-click="2" style="position: absolute; left: 10%; right: 10%; top: 50%; height: 6px; background: #ff6056; transform: rotate(-8deg);"></span></div>
 </div>
 
 <!--
@@ -359,7 +365,8 @@ Rust: зачёркиваем, чтобы остался Go.
 -->
 
 ---
-layout: image
+layout: drinkup
+variant: cinema
 image: /go-wolves.png
 ---
 
@@ -368,7 +375,8 @@ image: /go-wolves.png
 </div>
 
 ---
-layout: image
+layout: drinkup
+variant: cinema
 image: /it-temka-webmaster-wolves.jpg
 ---
 
@@ -377,7 +385,8 @@ image: /it-temka-webmaster-wolves.jpg
 </div>
 
 ---
-layout: default
+layout: drinkup
+variant: knight
 ---
 
 <img src="/knight-1c.png" alt="Рыцарь 1С на белом коне" style="position: absolute; right: 3.5rem; top: 3.5rem; width: 44%; height: calc(100% - 7rem); object-fit: contain; object-position: top center;" />
@@ -390,7 +399,8 @@ layout: default
 - патриот на связи
 
 ---
-layout: default
+layout: drinkup
+variant: video
 ---
 
 <SlidevVideo src="/1c-faceswap.mp4" autoplay muted loop playsinline autoreset="slide" class="absolute inset-0 w-full h-full object-cover pointer-events-none" />
@@ -433,28 +443,32 @@ layout: default
 </style>
 
 ---
-layout: image
+layout: drinkup
+variant: cinema
 image: /it-temka-after-1c.png
 ---
 
 ---
-layout: center
-class: text-center
+layout: drinkup
+variant: section
 ---
 
-<div style="font-size: 6.5rem; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em;">Стать ментором</div>
+<div class="du-sticker"></div>
+<div class="du-sticker"></div>
+<div class="du-cut long">Стать <em>ментором</em></div>
 
 ---
-layout: default
+layout: drinkup
+variant: mentors
 ---
 
 # Типы менторов
 
 <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin-top: 2rem;">
 
-  <div style="display: flex; flex-direction: column; border: 1px solid rgba(93,131,146,.35); border-radius: 1.25rem; padding: 1.6rem 1.5rem;">
+  <div style="display: flex; flex-direction: column; border: 1px solid rgba(250,247,240,.35); border-radius: 1.25rem; padding: 1.6rem 1.5rem;">
     <div style="display: flex; align-items: baseline; gap: 0.8rem;">
-      <span style="font-size: 0.8rem; font-weight: 700; color: #5d8392;">01</span>
+      <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent);">01</span>
       <span style="font-size: 1.45rem; font-weight: 700; line-height: 1.1;">Наставник</span>
     </div>
     <ul style="margin: 0.9rem 0 0; font-size: 1.05rem; line-height: 1.6;">
@@ -464,9 +478,9 @@ layout: default
     </ul>
   </div>
 
-  <div v-click style="display: flex; flex-direction: column; border: 1px solid rgba(93,131,146,.35); border-radius: 1.25rem; padding: 1.6rem 1.5rem;">
+  <div v-click style="display: flex; flex-direction: column; border: 1px solid rgba(250,247,240,.35); border-radius: 1.25rem; padding: 1.6rem 1.5rem;">
     <div style="display: flex; align-items: baseline; gap: 0.8rem;">
-      <span style="font-size: 0.8rem; font-weight: 700; color: #5d8392;">02</span>
+      <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent);">02</span>
       <span style="font-size: 1.45rem; font-weight: 700; line-height: 1.1;">IT-аудит-консалтинг</span>
     </div>
     <ul style="margin: 0.9rem 0 0; font-size: 1.05rem; line-height: 1.6;">
@@ -476,9 +490,9 @@ layout: default
     </ul>
   </div>
 
-  <div v-click style="display: flex; flex-direction: column; border: 1px solid rgba(93,131,146,.35); border-radius: 1.25rem; padding: 1.6rem 1.5rem;">
+  <div v-click style="display: flex; flex-direction: column; border: 1px solid rgba(250,247,240,.35); border-radius: 1.25rem; padding: 1.6rem 1.5rem;">
     <div style="display: flex; align-items: baseline; gap: 0.8rem;">
-      <span style="font-size: 0.8rem; font-weight: 700; color: #5d8392;">03</span>
+      <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent);">03</span>
       <span style="font-size: 1.45rem; font-weight: 700; line-height: 1.1;">Вкатыватель</span>
     </div>
     <ul style="margin: 0.9rem 0 0; font-size: 1.05rem; line-height: 1.6;">
@@ -491,13 +505,14 @@ layout: default
 </div>
 
 ---
-layout: default
+layout: drinkup
+variant: feature
 ---
 
 # Мой выбор
 
 <div style="display: flex; align-items: center; gap: 4rem; margin-top: 1.5rem;">
-  <ul style="font-size: 1.6rem; font-weight: 600; margin: 0;">
+  <ul style="font-size: 1.6rem; margin: 0;">
     <li>Вкатывать за месяц</li>
     <li>Похуй на хард скилы</li>
     <li>Накрутить отзывы</li>
@@ -511,19 +526,23 @@ layout: default
 </div>
 
 ---
-layout: image
+layout: drinkup
+variant: cinema
 image: /it-temka-after-mentoring.png
 ---
 
 ---
-layout: center
-class: text-center
+layout: drinkup
+variant: section
 ---
 
-<div style="font-size: 6.5rem; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em;">Выйти из IT</div>
+<div class="du-sticker"></div>
+<div class="du-sticker"></div>
+<div class="du-cut">Выйти из <em>IT</em></div>
 
 ---
-layout: default
+layout: drinkup
+variant: threads
 ---
 
 <div class="threads-collage absolute inset-0 overflow-hidden">
@@ -535,45 +554,46 @@ layout: default
 </div>
 
 <style>
-.threads-collage { background: radial-gradient(ellipse at center, #45616b, #1c292e 85%); }
+.threads-collage { background: var(--gradient); }
 .threads-collage img {
   position: absolute;
   border-radius: .75rem;
   padding: .4rem 0;
   background: #101010;
-  box-shadow: 0 .55rem 1.5rem #0007, 0 0 0 1px #ffffff24;
+  box-shadow: 0 .55rem 1.5rem #0007, 0 0 0 2px var(--paper);
 }
 </style>
 
 ---
-layout: default
+layout: drinkup
+variant: ranking
 clicks: 5
 ---
 
-# Топ-5 профессий для побега из IT
+<h1>Топ-5 профессий для побега из <em>IT</em></h1>
 
 <ExitRanking />
 
-
 ---
-layout: image
+layout: drinkup
+variant: cinema
 image: /doors-beer.png
 clicks: 2
 ---
 
-<div v-click.hide="1" class="absolute inset-x-0 bottom-0 text-center" style="padding: 5rem 0 2rem; background: linear-gradient(transparent, #000e); color: white; font-size: 3rem; font-weight: 750;">Куда мне уйти из фронтенда?</div>
+<div v-click.hide="1" class="absolute inset-x-0 bottom-0 text-center" style="padding: 5rem 0 2rem; background: linear-gradient(transparent, #000e); color: white; font-size: 3rem; font-weight: 750;">Куда уходить из фронтенда?</div>
 
 <DrinkupVote />
 
 ---
-layout: center
-class: text-center
+layout: drinkup
+variant: thanks
 ---
 
-<div style="font-size: 4.5rem; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em;">Спасибо<br>за внимание</div>
+<div style="font-size: 4.5rem; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em;">Спасибо<br>за <em>внимание</em></div>
 
-<div style="margin-top: 2.5rem; display: flex; flex-direction: column; align-items: center; gap: 1rem;">
-  <img src="/qr-telegram.png" alt="QR: Telegram-канал" style="width: 10rem; height: 10rem;" />
-  <div style="font-size: 0.95rem; color: #68747a;">Телеграм-канал</div>
+<div class="du-channel">
+  <img class="du-avatar" src="/drinkup/telegram.jpg" alt="Ну теперь заживём" />
+  <img class="du-qr" src="/qr-telegram.png" alt="QR: Telegram-канал" />
+  <div>Телеграм-канал</div>
 </div>
-

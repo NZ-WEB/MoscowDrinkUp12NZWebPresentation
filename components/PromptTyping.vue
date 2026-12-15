@@ -43,11 +43,11 @@ onSlideLeave(stop)
   <div class="w-full flex justify-center">
     <div
       class="w-full max-w-3xl rounded-2xl px-8 py-6 text-left"
-      style="background: #27363d; border: 1px solid #5d8392;"
+      style="background: #181818; border: 1px solid var(--accent);"
     >
       <div
         class="mb-3 text-xs uppercase tracking-[0.2em]"
-        style="color: #c7d9e0;"
+        style="color: var(--accent);"
       >
         prompt
       </div>
@@ -63,7 +63,7 @@ onSlideLeave(stop)
 
 <style scoped>
 .caret {
-  color: #5d8392;
+  color: var(--accent);
   animation: caret-blink 1s steps(2, start) infinite;
 }
 

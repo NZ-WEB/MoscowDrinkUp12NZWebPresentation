@@ -41,12 +41,14 @@ watch(phase, (step, _, cleanup) => {
 
 <template>
   <div v-if="$clicks > 0" class="poll-screen absolute inset-0">
-    <div class="question">Куда мне уйти из фронтенда?</div>
+    <div class="question">Куда уходить из фронтенда?</div>
     <div class="body">
       <a v-if="!frozen" :href="url" target="_blank" rel="noopener" @click.stop>
         <img src="/qr-drinkup-vote.svg" alt="Проголосовать в StrawPoll" />
+        Голосуйте
       </a>
       <div v-else class="winner">
+        <img v-if="top.length === 1" src="/drinkup/logo.png" alt="" />
         <div>{{ top.length > 1 ? 'Ничья' : 'Победитель' }}</div>
         <strong :class="{many:top.length > 2}">{{ top.join(' · ') }}</strong>
       </div>
@@ -66,20 +68,22 @@ watch(phase, (step, _, cleanup) => {
 </template>
 
 <style scoped>
-.poll-screen { background:#100c09ed; color:white; padding: 37px 54px; }
-.question { text-align:center; font-size:44px; font-weight:750; letter-spacing:-1.3px; }
-.body { display:grid; grid-template-columns: 342px 1fr; gap:54px; align-items:center; margin-top:30px; }
-.body > a { border:0; }
-.body img { width:342px; border-radius:14px; }
-.chart { display:grid; gap:14px; font-size:21px; font-weight:600; }
-.row,.status { display:flex; justify-content:space-between; align-items:center; }
-.track { background:#ffffff24; margin-top:5px; height:9px; border-radius:8px; }
-.track div { background:#91bac9; height:100%; border-radius:inherit; transition:width .4s ease; }
-.lead,.winner strong { color:#ffca62; }
-.lead .track div { background:#ffca62; }
-.status { font-size:16px; color:#ddd; margin-top:5px; }
-.status span:first-child { color:#8cdabd; }
-.winner { text-align:center; font-size:25px; }
-.winner strong { display:block; margin-top:12px; font-size:44px; line-height:1.12; }
-.winner strong.many { font-size:29px; }
+.poll-screen,.body { display:grid; gap:var(--rule); background:var(--paper) }
+.poll-screen { grid-template-rows:92px 1fr }
+.question,.chart,.body > a,.winner { background:var(--ink); border-radius:var(--radius); padding:0 25px }
+.question { font-size:49px; line-height:90px; letter-spacing:-.045em }
+.body { grid-template-columns:40% 1fr }
+.body > a,.winner { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:18px; font-size:28px; text-align:center; border:0 }
+.body a img { width:300px; border-radius:13px; padding:8px; background:white }
+.chart { font-weight:400; letter-spacing:-.015em; display:grid; align-content:space-evenly; font-size:24px }
+.row b { font-weight:400 }
+.row,.status { display:flex; justify-content:space-between; align-items:center }
+.track { background:#343434; margin-top:6px; height:10px; border-radius:3px }
+.track div { background:var(--paper); height:100%; border-radius:inherit; transition:width .4s ease }
+.lead,.winner strong,.status span:first-child { color:var(--accent) }
+.lead .track div { background:var(--accent) }
+.status { font-size:18px }
+.winner img { width:120px; border-radius:50% }
+.winner strong { font-size:47px; line-height:1.1 }
+.winner strong.many { font-size:28px }
 </style>

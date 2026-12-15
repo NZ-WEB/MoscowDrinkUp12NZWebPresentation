@@ -1,0 +1,77 @@
+.slidev-layout.drinkup {
+  --ink:#0b0b0b;
+  --paper:#faf7f0;
+  --accent:#ffb531;
+  --muted:#b7bac1;
+  --gradient:linear-gradient(130deg,#ffca56,#ff9000);
+  --rule:3px;
+  --radius:14px;
+  width:100%; height:100%;
+  padding:var(--rule);
+  background:var(--paper);
+  display:flex; flex-direction:column; gap:var(--rule);
+  font:400 24px/1.14 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing:-.015em;
+  color:var(--paper);
+}
+.du-cover .du-body,.du-section .du-body,.du-cinema .du-body,.du-thanks .du-body { font-weight:500; letter-spacing:-.035em }
+.drinkup em { color:var(--accent); font-style:normal }
+.du-body,.du-footer {
+  position:relative; overflow:hidden;
+  background:var(--ink) center / cover;
+  border-radius:var(--radius);
+}
+.du-body { flex:1; padding:24px 26px }
+.du-footer { height:47px; display:flex; align-items:center; gap:30px; padding:0 25px; font-size:21px }
+.du-footer > em { margin-left:auto }
+.drinkup h1 { margin:0; font:inherit; font-weight:500; font-size:49px; letter-spacing:-.043em; line-height:1.08 }
+.drinkup li { line-height:1.45; margin:0 0 .4em 1em; padding:0 }
+.drinkup li::marker { color:var(--accent) }
+.du-body > h1:first-child {
+  margin:-24px -26px 0; padding:0 26px;
+  height:92px; line-height:90px; border-radius:var(--radius);
+  box-shadow:0 0 0 var(--rule) var(--paper);
+}
+.du-cover .du-body,.du-cinema .du-body,.du-video .du-body,.du-split .du-body,.du-guild .du-body,.du-ranking .du-body { padding:0 }
+.du-sticker {
+  width:241px; height:180px;
+  background:url('/drinkup/poster.png') -145px -17px / 403px auto;
+  clip-path:polygon(0 34%,34% 25%,57% 12%,60% 19%,70% 10%,84% 3%,99% 20%,92% 39%,100% 50%,99% 85%,60% 98%,48% 83%,5% 99%,5% 74%,0 66%);
+}
+.du-split .du-body,.du-guild .du-body { display:grid; grid-template-columns:1fr 1fr; gap:var(--rule); background:var(--paper) }
+.du-photo,.du-list,.du-media { width:100%; height:100%; min-height:0; object-fit:cover; position:relative; overflow:hidden; border-radius:var(--radius); background:var(--ink) }
+.du-list { display:flex; flex-direction:column; justify-content:center; gap:var(--rule); background:var(--paper) }
+.du-list h1,.du-list li { display:flex; align-items:center; border-radius:var(--radius); background:var(--ink); padding:0 21px; margin:0 }
+.du-list h1 { height:29%; font-size:68px }
+.du-list ul { flex:1; display:grid; grid-auto-rows:1fr; gap:var(--rule); margin:0; counter-reset:item }
+.du-list li { text-wrap:balance; font-size:26px; line-height:1.13; counter-increment:item; gap:18px }
+.du-list li::before { content:counter(item,decimal-leading-zero); color:var(--accent); font-size:20px }
+.du-split .du-list h1 { font-size:50px }
+.du-split .du-body > div:first-child:not(.du-list) { background:var(--ink); padding-left:20px; border-radius:var(--radius) }
+.du-section .du-body,.du-prompt .du-body,.du-thanks .du-body { display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center }
+.du-section .du-sticker { position:absolute; opacity:.35; transform:scale(2.1); right:85px; top:-115px }
+.du-section .du-sticker + .du-sticker { left:50px; top:400px }
+.du-cut { position:relative; transform:skewY(-10deg); font-size:135px; font-weight:bold; letter-spacing:-.055em; line-height:1.15 }
+.du-cut em { display:inline-block; color:var(--ink); background:var(--gradient); border:7px solid white; border-radius:8px; padding:0 .18em; box-shadow:16px 20px #f58600 }
+.du-cut.long { font-size:96px }
+.du-prompt .du-body > h1:first-child { box-shadow:none; margin:0; line-height:1.1; height:auto }
+.du-thanks .du-body { flex-direction:row; justify-content:space-evenly }
+.du-channel { display:grid; justify-items:center; gap:16px; color:var(--muted) }
+.du-avatar { width:166px; clip-path:circle(45.5% at 50% 49.7%) }
+.du-qr { width:184px; padding:8px; background:white; border-radius:12px; image-rendering:pixelated }
+.du-compare .du-body > div > div:nth-child(2) { border-left:3px solid var(--paper) }
+.du-feature .du-body > div { margin-top:18px !important; height:362px; justify-content:space-around }
+.du-feature .du-body img { max-height:357px !important; border-radius:12px }
+.du-feature .du-body li { line-height:1.4 }
+.du-knight ul { margin-top:55px; font-size:28px }
+.du-stack .du-body > div > div { border:2px solid var(--paper) !important }
+.du-stack img { background:white; border-radius:12px; padding:4px }
+.du-mentors .du-body > div > div { border:2px solid var(--paper) !important; padding:22px 17px !important }
+.du-mentors li { margin-top:15px; font-size:19px }
+.du-chart .du-body > div:first-of-type { margin-top:16px !important; color:var(--muted) }
+.du-chart .du-body > div:nth-of-type(2) { grid-template-columns: 16rem 1fr 4rem !important; letter-spacing:normal; font-size:1.12rem !important }
+.du-audit .du-body > div:first-of-type { border-bottom:3px solid var(--paper); padding:16px 24px; margin:0 -26px !important }
+.du-audit .du-body > div:nth-of-type(2) { margin-top:10px !important }
+.du-audit .du-body li { margin-bottom:6px }
+.du-audit .du-body > div:last-child,.du-chart .du-body > div:last-child { left:26px !important; font-size:14px !important; bottom:10px !important }
+.du-ranking .du-body > h1:first-child { margin:0 }
