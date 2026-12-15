@@ -1,11 +1,12 @@
-# Welcome to [Slidev](https://github.com/slidevjs/slidev)!
+# Куда я ухожу из фронтенда
 
-To start the slide show:
+Евгений Федосеев · Moscow DrinkUp #12 · 17 декабря 2026
 
-- `npm install`
-- `npm run dev`
-- visit <http://localhost:3030>
+[Открыть презентацию](https://nz-web.github.io/MoscowDrinkUp12NZWebPresentation/)
 
-Edit the [slides.md](./slides.md) to see the changes.
+Для локального показа с Node.js 24 выполните `npm ci`, затем `npm run dev`.
+Переключайте слайды и шаги стрелками или пробелом.
 
-Learn more about Slidev at the [documentation](https://sli.dev/).
+На слайде 34 локальный сервер запрашивает результаты StrawPoll каждые три секунды. Следующий клик фиксирует результат и показывает победителя. На GitHub Pages встроена страница результатов StrawPoll.
+
+Исходник — [slides.md](slides.md). После пуша в `main` GitHub Actions собирает и публикует презентацию.

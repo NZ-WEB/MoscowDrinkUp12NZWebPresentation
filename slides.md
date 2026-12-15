@@ -403,7 +403,9 @@ layout: drinkup
 variant: video
 ---
 
-<SlidevVideo src="/1c-faceswap.mp4" autoplay muted loop playsinline autoreset="slide" class="absolute inset-0 w-full h-full object-cover pointer-events-none" />
+<SlidevVideo autoplay muted loop playsinline autoreset="slide" class="absolute inset-0 w-full h-full object-cover pointer-events-none">
+  <source src="/1c-faceswap.mp4" type="video/mp4" />
+</SlidevVideo>
 <div style="position:absolute; inset:0; background:linear-gradient(#0006, transparent 30%, #0004);"></div>
 <h1 style="position: absolute; top: 2rem; left: 3.5rem; margin: 0; color: #fff;">Код на 1С</h1>
 <div class="bsl-example" style="position: absolute; top: 6rem; left: 3.5rem; right: 3.5rem;">

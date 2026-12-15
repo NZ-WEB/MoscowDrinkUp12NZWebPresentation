@@ -4,6 +4,7 @@ import { useSlideContext } from '@slidev/client'
 import { choices, leaders, url } from '../vote.mjs'
 
 const { $clicks, $page, $slidev } = useSlideContext()
+const embedded = import.meta.env.VITE_STATIC_PAGES === 'true'
 const counts = ref(null)
 const failed = ref(false)
 const frozen = ref(false)
@@ -12,7 +13,7 @@ const top = computed(() => counts.value ? leaders(counts.value) : [])
 const phase = computed(() => $slidev.nav.currentSlideNo === $page.value ? $clicks.value : 0)
 
 watch(phase, (step, _, cleanup) => {
-  if (!step) return
+  if (!step || embedded) return
   const controller = new AbortController()
   let timer
   cleanup(() => { controller.abort(); clearTimeout(timer) })
@@ -52,7 +53,11 @@ watch(phase, (step, _, cleanup) => {
         <div>{{ top.length > 1 ? 'Ничья' : 'Победитель' }}</div>
         <strong :class="{many:top.length > 2}">{{ top.join(' · ') }}</strong>
       </div>
-      <div class="chart">
+      <div v-if="embedded" class="results">
+        <iframe :key="phase" :src="url + '/results?embed=1'" title="Результаты голосования" />
+        <a :href="url + '/results'" target="_blank" rel="noopener" @click.stop>Открыть результаты в StrawPoll ↗</a>
+      </div>
+      <div v-else class="chart">
         <div v-for="(name, i) in choices" :key="name" :class="{lead:top.includes(name)}">
           <div class="row"><span>{{ name }}</span><b>{{ counts?.[i] ?? '—' }}</b></div>
           <div class="track"><div :style="{width: (total ? counts[i] / total * 100 : 0) + '%'}" /></div>
@@ -68,6 +73,9 @@ watch(phase, (step, _, cleanup) => {
 </template>
 
 <style scoped>
+.results { background:var(--ink); border-radius:var(--radius); overflow:hidden; text-align:center; font-size:18px }
+.results iframe { display:block; width:100%; height:410px; border:0 }
+.results a { line-height:36px; color:var(--accent) }
 .poll-screen,.body { display:grid; gap:var(--rule); background:var(--paper) }
 .poll-screen { grid-template-rows:92px 1fr }
 .question,.chart,.body > a,.winner { background:var(--ink); border-radius:var(--radius); padding:0 25px }
