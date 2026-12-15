@@ -36,16 +36,28 @@ image: /award.jpg
 ---
 
 ---
-layout: image-right
-image: /guild-pub-wide.jpg
+layout: default
 class: px-10
 ---
 
 # Гильдия?
 
-<div style="margin-top: 2rem; display: flex; align-items: center; gap: 1.2rem;">
-  <img src="/qr-guild.png" alt="QR: доклад про гильдии в Магните" style="width: 7.5rem; height: 7.5rem; border-radius: 0.5rem;" />
-  <div style="font-size: 0.9rem; color: #68747a; line-height: 1.4; max-width: 11rem;">Доклад про гильдии в Магните</div>
+<div class="w-1/2 mt-8">
+
+- Сообщество фронтендеров
+- Делимся фейлами и находками
+- Спорим, нужен ли тут React
+- Иногда встречаемся без ссылки на созвон
+
+</div>
+
+<div class="absolute inset-y-0 right-0 w-1/2">
+  <img src="/guild.jpg" alt="Команда фронтенд-гильдии" class="absolute inset-0 w-full h-full object-cover object-bottom" />
+  <img v-click="1" src="/guild-pub-wide.jpg" alt="Пенная гильдия" class="absolute inset-0 w-full h-full object-cover" />
+  <div v-click="2" class="absolute inset-0 flex flex-col items-center justify-center bg-white text-center">
+    <img src="/qr-guild.png" alt="QR-код доклада о запуске гильдии" class="w-80 h-80" />
+    <div class="mt-4 text-2xl font-semibold leading-tight text-[#1c2428]">Как мы запускали гильдию<br />в Магнит Тех</div>
+  </div>
 </div>
 
 ---
@@ -53,7 +65,7 @@ layout: default
 class: terminology-slide
 ---
 
-<h1 style="color: #fff; font-size: 3.2rem;">Терминология</h1>
+<h1 style="color: #fff; font-size: 3.2rem;">Ай-яй-терминология</h1>
 
 <div style="display: flex; align-items: center; gap: 2rem; margin-top: 2rem;">
   <div style="font-size: 1.9rem; font-weight: 600; line-height: 1.55; color: #9ca3af;">
@@ -113,7 +125,7 @@ layout: default
   <div style="line-height: 1.2; padding: 0.28rem 0;">Mobile engineer</div><div style="height: 1.25rem; position: relative; background: linear-gradient(to right, transparent 13.095%, #aeb9bd 13.095%, #aeb9bd 13.295%, transparent 13.295%);"><div style="position: absolute; top: 0.2rem; left: 3.810%; width: 9.286%; min-width: 2px; height: 0.85rem; background: #e05252; border-radius: 2px;"></div></div><div>−39%</div>
   <div style="line-height: 1.2; padding: 0.28rem 0;">iOS engineer</div><div style="height: 1.25rem; position: relative; background: linear-gradient(to right, transparent 13.095%, #aeb9bd 13.095%, #aeb9bd 13.295%, transparent 13.295%);"><div style="position: absolute; top: 0.2rem; left: 2.143%; width: 10.952%; min-width: 2px; height: 0.85rem; background: #e05252; border-radius: 2px;"></div></div><div>−46%</div>
   <div style="line-height: 1.2; padding: 0.28rem 0;">Android engineer</div><div style="height: 1.25rem; position: relative; background: linear-gradient(to right, transparent 13.095%, #aeb9bd 13.095%, #aeb9bd 13.295%, transparent 13.295%);"><div style="position: absolute; top: 0.2rem; left: 1.905%; width: 11.190%; min-width: 2px; height: 0.85rem; background: #e05252; border-radius: 2px;"></div></div><div>−47%</div>
-  <div style="line-height: 1.2; padding: 0.28rem 0;">Frontend engineer</div><div style="height: 1.25rem; position: relative; background: linear-gradient(to right, transparent 13.095%, #aeb9bd 13.095%, #aeb9bd 13.295%, transparent 13.295%);"><div style="position: absolute; top: 0.2rem; left: 0.952%; width: 12.143%; min-width: 2px; height: 0.85rem; background: #e05252; border-radius: 2px;"></div></div><div>−51%</div>
+  <div style="line-height: 1.2; padding: 0.28rem 0; color: #e05252; font-weight: 800;">Frontend engineer</div><div style="height: 1.25rem; position: relative; background: linear-gradient(to right, transparent 13.095%, #aeb9bd 13.095%, #aeb9bd 13.295%, transparent 13.295%);"><div style="position: absolute; top: 0.2rem; left: 0.952%; width: 12.143%; min-width: 2px; height: 0.85rem; background: #e05252; border-radius: 2px;"></div></div><div style="color: #e05252; font-weight: 800;">−51%</div>
 </div>
 
 <div style="position: absolute; bottom: 1.1rem; left: 3.5rem; font-size: 0.68rem; opacity: 0.65;">Источник: <a href="https://www.lennysnewsletter.com/p/state-of-the-tech-job-market-late">Lenny’s Newsletter / TrueUp</a></div>
@@ -139,10 +151,10 @@ image: /death-frontend.jpg
 
 ---
 layout: image
-image: /frontend-death-astra.jpg
+image: /guild-portrait.png
 ---
 
-<div class="absolute inset-x-0 bottom-0 flex justify-center" style="padding: 4rem 2rem 2.5rem; background: linear-gradient(to top, rgba(0,0,0,.9), transparent);">
+<div class="absolute inset-x-0 bottom-0 flex justify-end" style="padding: 4rem 4rem 1.6rem; background: linear-gradient(to top, rgba(0,0,0,.9), transparent);">
   <div style="color: #fff; font-size: 3.8rem; font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; text-align: center; text-shadow: 0 2px 18px #000;">
     Куда уходить<br />
     <span style="color: #8fb3bf;">из фронтенда?</span>
@@ -172,6 +184,42 @@ layout: default
     <img src="/founder-meme.png" alt="Мем: теперь ты Founder" style="max-width: 100%; max-height: 24rem; object-fit: contain;" />
   </div>
 
+</div>
+
+---
+layout: default
+---
+
+# Статистика не врёт
+
+<div style="font-size: 1.12rem; line-height: 1.4; margin-top: 0.8rem;">
+  AI-консультант из ABI Analytics проанализировал более 1000 приложений, созданных с помощью ИИ.
+</div>
+
+<div style="display: grid; grid-template-columns: 56% 44%; align-items: center; margin-top: 1rem;">
+  <div>
+    <div style="font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem;">Что с ними через полгода?</div>
+    <ul style="font-size: 1.3rem; line-height: 1.75; margin: 0;">
+      <li>Закрылись.</li>
+      <li>Заброшены разработчиками.</li>
+      <li>Были взломаны.</li>
+      <li>Приносят меньше $500 в месяц.</li>
+    </ul>
+  </div>
+  <div role="img" aria-label="97% приложений попали хотя бы в одну из четырёх категорий" style="position: relative; width: 18rem; height: 18rem; justify-self: center; display: grid; place-items: center; text-align: center;">
+    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="90" fill="none" stroke="#8fb3bf" stroke-width="18" />
+      <circle cx="100" cy="100" r="90" fill="none" stroke="#e05252" stroke-width="18" pathLength="100" stroke-dasharray="97 3" transform="rotate(-90 100 100)" />
+    </svg>
+    <div>
+      <div style="font-size: 4.2rem; line-height: 1; font-weight: 800; letter-spacing: -0.05em; color: #e05252;">97%</div>
+      <div style="font-size: 1rem; line-height: 1.3; font-weight: 600; margin-top: 0.45rem;">хотя бы один<br />пункт из списка</div>
+    </div>
+  </div>
+</div>
+
+<div style="position: absolute; bottom: 1.2rem; left: 3.5rem; font-size: 0.8rem; opacity: 0.75;">
+  Источник — <a href="https://provenstartups.com/projects/vibe-coded-app-failure-audit-defensibility-score">The 97% Audit</a> · Частная оценка по данным ProvenStartups
 </div>
 
 ---
@@ -227,7 +275,7 @@ layout: default
 layout: default
 ---
 
-# Кого-то он мне напоминает
+# Кого-то FDE мне напоминает
 
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; margin-top: 2.5rem; font-size: 1.35rem;">
 
@@ -243,6 +291,40 @@ layout: default
   <div v-click="5" style="padding: 1rem 0;">Никто не воспринимает всерьёз</div>
   <div v-click="6" style="padding: 1rem 0;">В названии есть слово «мастер»</div>
 
+</div>
+
+---
+layout: default
+---
+
+<div class="absolute inset-0 flex items-center justify-center gap-12">
+  <h1 style="font-size: 4rem; font-weight: 800; line-height: 1.1; margin: 0;">FDE<br /><span style="color: #5d8392;">реальность</span></h1>
+  <div class="fde-pit">
+    <img src="/fde-pit.png" alt="Вася работает в яме, а команда наблюдает сверху" />
+    <span style="left: 14%; bottom: 93%;">Фронтендер</span>
+    <span style="left: 38%; bottom: 99%;">Бэкендер</span>
+    <span style="left: 56%; bottom: 101%;">QA</span>
+    <span style="left: 72%; bottom: 100%;">Аналитик</span>
+    <span style="left: 88%; bottom: 94%;">Дизайнер</span>
+    <span style="left: 33%; bottom: 39%; font-size: 1.65rem;">Вася</span>
+  </div>
+</div>
+
+<style>
+.fde-pit { position: relative; width: 30rem; margin-top: 2.6rem; }
+.fde-pit img { width: 100%; display: block; }
+.fde-pit span { position: absolute; transform: translateX(-50%); background: white; color: #111; font: 700 1.1rem/1.2 Arial, sans-serif; padding: 0.15rem 0.35rem; border-radius: 0.2rem; box-shadow: 0 2px 5px #0004; }
+</style>
+
+---
+layout: image
+image: /it-temka-webmaster-wolves.jpg
+---
+
+<img src="/it-temka-after-fde.png" alt="Закрытая дверь со знаком вопроса" class="absolute inset-0 w-full h-full object-cover" style="mask-image: linear-gradient(to right, transparent 17%, black 18.2%, black 29.7%, transparent 31%), linear-gradient(transparent 19%, black 21%, black 67%, transparent 73%); mask-composite: intersect;" />
+
+<div class="absolute inset-x-0 bottom-0 flex justify-center" style="padding: 4rem 2rem 2.5rem; background: linear-gradient(to top, rgba(0,0,0,.9), transparent);">
+  <div style="color: #fff; font-size: 3.8rem; font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; text-align: center; text-shadow: 0 2px 18px #000;">Что же нам делать?</div>
 </div>
 
 ---
@@ -311,12 +393,12 @@ layout: default
 layout: default
 ---
 
-<div style="position: absolute; inset: 0; background: url('/1c-code-meme.png') center / cover no-repeat;"></div>
-<div style="position: absolute; inset: 0; background: rgba(0, 0, 0, 0.68);"></div>
-<h1 style="position: absolute; top: 3rem; left: 3.5rem; margin: 0; color: #fff;">Код на 1С</h1>
-<div style="position: relative; margin: 5.5rem auto 0; max-width: 51rem; font-size: 1rem;">
+<SlidevVideo src="/1c-faceswap.mp4" autoplay muted loop playsinline autoreset="slide" class="absolute inset-0 w-full h-full object-cover pointer-events-none" />
+<div style="position:absolute; inset:0; background:linear-gradient(#0006, transparent 30%, #0004);"></div>
+<h1 style="position: absolute; top: 2rem; left: 3.5rem; margin: 0; color: #fff;">Код на 1С</h1>
+<div class="bsl-example" style="position: absolute; top: 6rem; left: 3.5rem; right: 3.5rem;">
 
-```text {lines:true}
+```bsl {lines:true}
 Запрос.Параметры.Вставить("КлючОбъекта", КлючОбъекта);
 Запрос.Параметры.Вставить("Код", КлючНастроек);
 РезультатЗапроса = Запрос.Выполнить();
@@ -330,11 +412,30 @@ layout: default
         ОписаниеНастройки.Представление = Выборка.Наименование;
     КонецЕсли;
 КонецЕсли;
+
+Если Расположение = "Moscow Drink Up" Тогда
+    ВыпитьПиво();
+КонецЕсли;
 ```
 
 </div>
 
-<div style="position: absolute; bottom: 1rem; right: 2rem; font-size: 0.6rem; color: #ddd;">Фрагмент: <a href="https://github.com/1C-Company/dt-demo-configuration/blob/master/DemoConfDT/src/SettingsStorages/%D0%A5%D1%80%D0%B0%D0%BD%D0%B8%D0%BB%D0%B8%D1%89%D0%B5%D0%92%D0%B0%D1%80%D0%B8%D0%B0%D0%BD%D1%82%D0%BE%D0%B2%D0%9E%D1%82%D1%87%D0%B5%D1%82%D0%BE%D0%B2/ManagerModule.bsl">демоконфигурация 1С</a></div>
+<div style="position: absolute; bottom: 1rem; right: 5rem; font-size: 0.7rem; color: #ddd;">За основу взята <a href="https://github.com/1C-Company/dt-demo-configuration/blob/master/DemoConfDT/src/SettingsStorages/%D0%A5%D1%80%D0%B0%D0%BD%D0%B8%D0%BB%D0%B8%D1%89%D0%B5%D0%92%D0%B0%D1%80%D0%B8%D0%B0%D0%BD%D1%82%D0%BE%D0%B2%D0%9E%D1%82%D1%87%D0%B5%D1%82%D0%BE%D0%B2/ManagerModule.bsl">демоконфигурация 1С</a></div>
+
+<style>
+.bsl-example pre.slidev-code {
+  background: rgba(12, 16, 22, .66) !important;
+  padding: 0.75rem 1rem !important;
+  font-size: 0.86rem !important;
+  line-height: 1.38 !important;
+}
+.bsl-example pre span { color: var(--shiki-dark, inherit); }
+</style>
+
+---
+layout: image
+image: /it-temka-after-1c.png
+---
 
 ---
 layout: center
@@ -411,12 +512,58 @@ layout: default
 
 ---
 layout: image
-image: /it-temka-all-doors.jpg
+image: /it-temka-after-mentoring.png
 ---
 
-<div class="absolute inset-x-0 bottom-0 flex justify-center" style="padding: 4rem 2rem 2.5rem; background: linear-gradient(to top, rgba(0,0,0,.9), transparent);">
-  <div style="color: #fff; font-size: 3.2rem; font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; text-align: center; text-shadow: 0 2px 18px #000;">Голосование</div>
+---
+layout: center
+class: text-center
+---
+
+<div style="font-size: 6.5rem; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em;">Выйти из IT</div>
+
+---
+layout: default
+---
+
+<div class="threads-collage absolute inset-0 overflow-hidden">
+  <img src="/threads/post-1.png" alt="А как выйти из IT?" style="left: 3%; top: 9%; width: 46%; transform: rotate(-6deg);" />
+  <img v-click="1" src="/threads/post-2.png" alt="Я уже год думаю, как выйти из IT" style="right: 4%; top: 8%; width: 44%; transform: rotate(5deg);" />
+  <img v-click="3" src="/threads/post-4.png" alt="Я не настоящий таксист" style="left: 3%; bottom: 6%; width: 44%; transform: rotate(4deg);" />
+  <img v-click="4" src="/threads/post-5.png" alt="Пост про курьеров из IT" style="right: 3%; bottom: 7%; width: 47%; transform: rotate(-5deg);" />
+  <img v-click="2" src="/threads/post-3.png" alt="Куда уходят из ИТ? Экс-айтишники, рассказывайте" style="left: 22%; top: 30%; width: 55%; transform: rotate(-2deg);" />
 </div>
+
+<style>
+.threads-collage { background: radial-gradient(ellipse at center, #45616b, #1c292e 85%); }
+.threads-collage img {
+  position: absolute;
+  border-radius: .75rem;
+  padding: .4rem 0;
+  background: #101010;
+  box-shadow: 0 .55rem 1.5rem #0007, 0 0 0 1px #ffffff24;
+}
+</style>
+
+---
+layout: default
+clicks: 5
+---
+
+# Топ-5 профессий для побега из IT
+
+<ExitRanking />
+
+
+---
+layout: image
+image: /doors-beer.png
+clicks: 2
+---
+
+<div v-click.hide="1" class="absolute inset-x-0 bottom-0 text-center" style="padding: 5rem 0 2rem; background: linear-gradient(transparent, #000e); color: white; font-size: 3rem; font-weight: 750;">Куда мне уйти из фронтенда?</div>
+
+<DrinkupVote />
 
 ---
 layout: center
