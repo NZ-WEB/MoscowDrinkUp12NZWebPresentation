@@ -29,6 +29,11 @@ jobs:
       - run: npm run build -- --base "/${{ github.event.repository.name }}/"
         env:
           VITE_STATIC_PAGES: 'true'
+      - name: Serve direct slide links on Pages
+        run: |
+          for n in $(seq 1 "$(grep -c '^layout:' slides.md)"); do
+            cp dist/index.html "dist/$n.html"
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

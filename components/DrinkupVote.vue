@@ -43,18 +43,18 @@ watch(phase, (step, _, cleanup) => {
 <template>
   <div v-if="$clicks > 0" class="poll-screen absolute inset-0">
     <div class="question">Куда уходить из фронтенда?</div>
-    <div class="body">
-      <a v-if="!frozen" :href="url" target="_blank" rel="noopener" @click.stop>
+    <div class="body" :class="{ expanded: embedded && phase >= 2 }">
+      <a v-if="!frozen && !(embedded && phase >= 2)" :href="url" target="_blank" rel="noopener" @click.stop>
         <img src="/qr-drinkup-vote.svg" alt="Проголосовать в StrawPoll" />
         Голосуйте
       </a>
-      <div v-else class="winner">
+      <div v-else-if="frozen" class="winner">
         <img v-if="top.length === 1" src="/drinkup/logo.png" alt="" />
         <div>{{ top.length > 1 ? 'Ничья' : 'Победитель' }}</div>
         <strong :class="{many:top.length > 2}">{{ top.join(' · ') }}</strong>
       </div>
       <div v-if="embedded" class="results">
-        <iframe :key="phase" :src="url + '/results?embed=1'" title="Результаты голосования" />
+        <div class="frame"><iframe :src="url + '/results?embed=1'" title="Результаты голосования" /></div>
         <a :href="url + '/results'" target="_blank" rel="noopener" @click.stop>Открыть результаты в StrawPoll ↗</a>
       </div>
       <div v-else class="chart">
@@ -74,7 +74,9 @@ watch(phase, (step, _, cleanup) => {
 
 <style scoped>
 .results { background:var(--ink); border-radius:var(--radius); overflow:hidden; text-align:center; font-size:18px }
-.results iframe { display:block; width:100%; height:410px; border:0 }
+.frame { height:410px; overflow:hidden }
+.results iframe { display:block; width:140%; height:574px; transform:scale(calc(1 / 1.4)); transform-origin:top left; border:0 }
+.body.expanded { grid-template-columns:1fr }
 .results a { line-height:36px; color:var(--accent) }
 .poll-screen,.body { display:grid; gap:var(--rule); background:var(--paper) }
 .poll-screen { grid-template-rows:92px 1fr }
