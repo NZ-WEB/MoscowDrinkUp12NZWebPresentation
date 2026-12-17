@@ -75,3 +75,39 @@
 .du-audit .du-body li { margin-bottom:6px }
 .du-audit .du-body > div:last-child,.du-chart .du-body > div:last-child { left:26px !important; font-size:14px !important; bottom:10px !important }
 .du-ranking .du-body > h1:first-child { margin:0 }
+
+.du-tasting .du-body { padding:0 }
+.du-tasting .du-body > h1:first-child { margin:0 }
+.du-finale {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:var(--rule);
+  background:var(--paper);
+  margin-top:var(--rule);
+  height:calc(100% - 92px - var(--rule));
+}
+.du-finale blockquote,.du-meme {
+  background:var(--ink);
+  border-radius:var(--radius);
+  overflow:hidden;
+}
+.du-finale blockquote {
+  margin:0;
+  padding:0 30px;
+  border:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  color:var(--paper);
+  font-size:37px;
+  line-height:1.14;
+  letter-spacing:-.028em;
+  text-wrap:balance;
+}
+.du-finale blockquote::before {
+  content:'“';
+  color:var(--accent);
+  font:bold 105px/.65 Georgia,serif;
+}
+.du-finale em { font-weight:500 }
+.du-meme img { display:block; width:100%; height:100%; object-fit:cover; object-position:30% center }

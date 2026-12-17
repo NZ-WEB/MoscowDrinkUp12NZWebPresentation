@@ -578,14 +578,15 @@ clicks: 5
 
 ---
 layout: drinkup
-variant: cinema
-image: /doors-beer.png
-clicks: 2
+variant: tasting
 ---
 
-<div v-click.hide="1" class="absolute inset-x-0 bottom-0 text-center" style="padding: 5rem 0 2rem; background: linear-gradient(transparent, #000e); color: white; font-size: 3rem; font-weight: 750;">Куда уходить из фронтенда?</div>
+<h1>Дегустируем <em>пиво</em></h1>
 
-<DrinkupVote />
+<div class="du-finale">
+  <blockquote>Иногда нужно зайти в&nbsp;неправильные двери, прежде чем откроешь <em>ту самую.</em></blockquote>
+  <div class="du-meme"><img src="/doors-meme.png" alt="Мужчина в чёрной водолазке за столом" /></div>
+</div>
 
 ---
 layout: drinkup
